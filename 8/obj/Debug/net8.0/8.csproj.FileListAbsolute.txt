@@ -1,0 +1,28 @@
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\8.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\8.AssemblyInfoInputs.cache
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\8.AssemblyInfo.cs
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\8.csproj.CoreCompileInputs.cache
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\bin\Debug\net8.0\8.exe
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\bin\Debug\net8.0\8.deps.json
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\bin\Debug\net8.0\8.runtimeconfig.json
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\bin\Debug\net8.0\8.dll
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\bin\Debug\net8.0\8.pdb
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\8.dll
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\refint\8.dll
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\8.pdb
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\8.genruntimeconfig.cache
+C:\Users\matei\OneDrive\Desktop\laborator nr2\8\obj\Debug\net8.0\ref\8.dll
+D:\laborator3\8\bin\Debug\net8.0\8.exe
+D:\laborator3\8\bin\Debug\net8.0\8.deps.json
+D:\laborator3\8\bin\Debug\net8.0\8.runtimeconfig.json
+D:\laborator3\8\bin\Debug\net8.0\8.dll
+D:\laborator3\8\bin\Debug\net8.0\8.pdb
+D:\laborator3\8\obj\Debug\net8.0\8.GeneratedMSBuildEditorConfig.editorconfig
+D:\laborator3\8\obj\Debug\net8.0\8.AssemblyInfoInputs.cache
+D:\laborator3\8\obj\Debug\net8.0\8.AssemblyInfo.cs
+D:\laborator3\8\obj\Debug\net8.0\8.csproj.CoreCompileInputs.cache
+D:\laborator3\8\obj\Debug\net8.0\8.dll
+D:\laborator3\8\obj\Debug\net8.0\refint\8.dll
+D:\laborator3\8\obj\Debug\net8.0\8.pdb
+D:\laborator3\8\obj\Debug\net8.0\8.genruntimeconfig.cache
+D:\laborator3\8\obj\Debug\net8.0\ref\8.dll

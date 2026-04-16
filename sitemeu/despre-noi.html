@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despre Noi | Mindcore AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5b7cff;
+            --secondary: #9b5cff;
+            --bg-dark: #050816;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(91, 124, 255, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 100% 100%, rgba(155, 92, 255, 0.1) 0%, transparent 30%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* HEADER & NAV */
+        .navbar {
+            padding: 20px;
+            background: rgba(5, 8, 22, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: 1px; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 14px; opacity: 0.8; transition: 0.3s; }
+        nav a:hover { opacity: 1; color: var(--primary); }
+
+        /* HERO ABOUT */
+        .about-hero {
+            padding: 120px 20px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+        .about-hero h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 20px; }
+        .about-hero h1 span { background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .about-hero p { font-size: 18px; color: var(--text-dim); }
+
+        /* VALUES SECTION */
+        .section-container { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .value-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+        .value-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .value-card .icon { font-size: 32px; margin-bottom: 20px; display: block; }
+        .value-card h3 { margin-bottom: 15px; color: var(--primary); }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 100px auto;
+            padding-left: 40px;
+            border-left: 2px solid var(--primary);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -49px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--primary);
+        }
+        .timeline-date { font-weight: 800; color: var(--secondary); margin-bottom: 5px; }
+
+        /* TEAM SECTION */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .team-member {
+            text-align: center;
+        }
+        .member-img {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, var(--bg-card), var(--primary));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border: 3px solid rgba(255,255,255,0.1);
+        }
+        .team-member h4 { margin-bottom: 5px; }
+        .team-member span { color: var(--text-dim); font-size: 14px; }
+
+        /* CTA SECTION */
+        .cta-box {
+            background: linear-gradient(135deg, rgba(91, 124, 255, 0.1), rgba(155, 92, 255, 0.1));
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin: 100px auto;
+        }
+        .btn-join {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 40px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        .btn-join:hover { box-shadow: 0 0 30px var(--primary); transform: scale(1.05); }
+
+        footer { text-align: center; padding: 60px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-dim); }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">MINDCORE AI</a>
+        <nav>
+            <a href="index.html">Acasă</a>
+            <a href="index.html#servicii">Servicii</a>
+            <a href="index.html#preturi">Prețuri</a>
+            <a href="despre-noi.html" style="color: var(--primary); opacity: 1;">Despre noi</a>
+        </nav>
+    </div>
+</header>
+
+<section class="about-hero">
+    <h1>Inovație în <span>ADN-ul nostru</span></h1>
+    <p>Nu suntem doar o companie de software. Suntem partenerul tău în navigarea celei mai mari revoluții tehnologice din istoria umanității.</p>
+</section>
+
+<section class="section-container">
+    <div class="section-title">
+        <h2>Valorile care ne ghidează</h2>
+    </div>
+    <div class="values-grid">
+        <div class="value-card">
+            <span class="icon">🚀</span>
+            <h3>Inovație Continuă</h3>
+            <p>Testăm zilnic cele mai noi modele AI pentru a ne asigura că soluțiile noastre rămân la vârful tehnologiei.</p>
+        </div>
+        <div class="value-card">
+            <span class="icon">🛡️</span>
+            <h3>Etică și Siguranță</h3>
+            <p>Protecția datelor clienților noștri este prioritatea zero. Dezvoltăm un AI responsabil și transparent.</p>
+        </div>
+        <div class="value-card">
+            <span class="icon">🤝</span>
+            <h3>Succesul Clientului</h3>
+            <p>Nu vindem doar cod, livrăm rezultate. Creșterea afacerii tale este singura noastră unitate de măsură.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-container">
+    <div class="section-title">
+        <h2>Călătoria Mindcore</h2>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-date">2022</div>
+            <h4>Fundația</h4>
+            <p>Mindcore AI a început ca un laborator de cercetare format din 3 ingineri pasionați de procesarea limbajului natural.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">2023</div>
+            <h4>Primul Produs</h4>
+            <p>Lansarea asistentului AI pentru ecommerce, ajutând peste 50 de magazine să își automatizeze suportul.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">2024</div>
+            <h4>Expansiunea</h4>
+            <p>Am integrat modele predictive pentru sectorul industrial și am crescut echipa la 15 experți.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">2025</div>
+            <h4>Lider de Piață</h4>
+            <p>Suntem recunoscuți ca principalul furnizor de soluții AI personalizate pentru IMM-urile din regiune.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-container">
+    <div class="section-title">
+        <h2>Oamenii din spatele codului</h2>
+    </div>
+    <div class="team-grid">
+        <div class="team-member">
+            <div class="member-img">👨‍💻</div>
+            <h4>Alex Radu</h4>
+            <span>Founder & CEO</span>
+        </div>
+        <div class="team-member">
+            <div class="member-img">👩‍ins</div>
+            <h4>Elena Popescu</h4>
+            <span>Head of AI Research</span>
+        </div>
+        <div class="team-member">
+            <div class="member-img">👨‍🎨</div>
+            <h4>Mihai Dan</h4>
+            <span>UX/UI Architect</span>
+        </div>
+        <div class="team-member">
+            <div class="member-img">👩‍💼</div>
+            <h4>Laura Stan</h4>
+            <span>Client Success Manager</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-container">
+    <div class="cta-box">
+        <h2>Vrei să construiești viitorul?</h2>
+        <p>Suntem mereu în căutare de talente pasionate de inteligența artificială.</p>
+        <a href="#" class="btn-join">Vezi pozițiile deschise</a>
+    </div>
+</section>
+
+<footer>
+    © 2026 Mindcore AI · Toate drepturile rezervate · Construit cu ❤️ în România
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prețuri | Mindcore AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-glow: rgba(37, 99, 235, 0.4);
+            --bg-gradient-top: #0a0e23; 
+            --bg-gradient-mid: #06091a;
+            --bg-gradient-bottom: #02040a; 
+            --card-bg: rgba(13, 18, 45, 0.4);
+            --card-hover: rgba(20, 28, 65, 0.6);
+            --text-white: #ffffff;
+            --text-gray: #a0aec0;
+            --accent-purple: #9b5cff;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at 50% 0%, #161d42 0%, var(--bg-gradient-mid) 35%, var(--bg-gradient-bottom) 100%);
+            background-attachment: fixed;
+            color: var(--text-white);
+            line-height: 1.5;
+            overflow-x: hidden;
+            padding-top: 120px;
+        }
+
+        /* --- Header Prețuri --- */
+        .pricing-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .pricing-header h1 {
+            font-size: 52px;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        /* --- Switcher Animat (Pure CSS) --- */
+        .toggle-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .switch-area {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px;
+            border-radius: 50px;
+            display: flex;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 260px;
+        }
+
+        .switch-area label {
+            flex: 1;
+            padding: 12px 0;
+            text-align: center;
+            cursor: pointer;
+            z-index: 2;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-gray);
+            transition: 0.3s;
+        }
+
+        .glider {
+            position: absolute;
+            height: calc(100% - 12px);
+            width: calc(50% - 6px);
+            background: var(--primary-blue);
+            left: 6px;
+            top: 6px;
+            border-radius: 40px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        #monthly:checked ~ .switch-area .glider { transform: translateX(0); }
+        #yearly:checked ~ .switch-area .glider { transform: translateX(100%); }
+        #monthly:checked ~ .switch-area label[for="monthly"],
+        #yearly:checked ~ .switch-area label[for="yearly"] { color: white; }
+
+        input[type="radio"] { display: none; }
+
+        /* --- Grid de Carduri --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            padding: 0 8%;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 45px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            background: var(--card-hover);
+            border-color: var(--primary-blue);
+        }
+
+        .price-card.popular {
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-blue);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tier-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+        .tier-desc { font-size: 14px; color: var(--text-gray); margin-bottom: 30px; line-height: 1.6; }
+
+        .price-box { margin-bottom: 30px; height: 60px; display: flex; align-items: baseline; gap: 5px; }
+        .amount { font-size: 48px; font-weight: 800; }
+        .currency { font-size: 20px; color: var(--text-gray); }
+
+        /* Schimbarea preturilor prin CSS */
+        .p-yearly { display: none; }
+        #yearly:checked ~ .pricing-grid .p-monthly { display: none; }
+        #yearly:checked ~ .pricing-grid .p-yearly { display: flex; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .features-list { list-style: none; margin-bottom: 40px; flex-grow: 1; }
+        .features-list li {
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d1d5db;
+        }
+
+        .features-list i { color: #22c55e; font-size: 14px; }
+
+        .btn-pricing {
+            display: block;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .popular .btn-pricing { background: var(--primary-blue); border: none; }
+        .btn-pricing:hover { background: white; color: black; transform: scale(1.02); }
+
+        /* --- TRUST SECTION (Copiata din codul tau) --- */
+        .trust-header { text-align: center; margin-bottom: 30px; margin-top: 80px; }
+        .trust-header h3 {
+            font-size: 14px; text-transform: uppercase; letter-spacing: 3px;
+            color: var(--text-gray); opacity: 0.6; font-weight: 600;
+        }
+
+        .trust-slider {
+            padding: 60px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+            background: rgba(0,0,0,0.3);
+            margin-bottom: 100px;
+        }
+
+        .track {
+            display: flex;
+            gap: 100px;
+            width: calc(250px * 10);
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-1250px); }
+        }
+
+        .trust-item { 
+            color: var(--text-white); font-weight: 700; opacity: 0.3; 
+            white-space: nowrap; font-size: 18px; transition: var(--transition);
+        }
+        .trust-item:hover { opacity: 1; color: var(--primary-blue); transform: scale(1.1); }
+
+        @media (max-width: 1024px) {
+            .pricing-grid { grid-template-columns: 1fr; padding: 0 15%; }
+            .pricing-header h1 { font-size: 38px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="pricing-header">
+        <h1>Investește în viitorul afacerii tale</h1>
+        <p>Alege un plan care să susțină fluxurile de lucru ale echipei tale. Fără costuri ascunse, scalare instantanee.</p>
+    </section>
+
+    <input type="radio" id="monthly" name="pricing" checked>
+    <input type="radio" id="yearly" name="pricing">
+
+    <div class="toggle-wrapper">
+        <div class="switch-area">
+            <div class="glider"></div>
+            <label for="monthly">Lunar</label>
+            <label for="yearly">Anual (-20%)</label>
+        </div>
+    </div>
+
+    <div class="pricing-grid">
+        <div class="price-card">
+            <div class="tier-title">Core</div>
+            <div class="tier-desc">Esențial pentru echipele care vor să testeze automatizarea AI.</div>
+            
+            <div class="price-box p-monthly">
+                <span class="amount">29€</span><span class="currency">/lună</span>
+            </div>
+            <div class="price-box p-yearly">
+                <span class="amount">24€</span><span class="currency">/lună</span>
+            </div>
+
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> 5.000 Credite AI / lună</li>
+                <li><i class="fas fa-check-circle"></i> 2 Modele proprietare</li>
+                <li><i class="fas fa-check-circle"></i> Analiză de date de bază</li>
+                <li><i class="fas fa-check-circle"></i> Suport prin Email</li>
+            </ul>
+            <a href="#" class="btn-pricing">Începe Gratuit</a>
+        </div>
+
+        <div class="price-card popular">
+            <div class="popular-badge">CEL MAI ALES</div>
+            <div class="tier-title">Growth</div>
+            <div class="tier-desc">Putere maximă pentru companii în plină expansiune digitală.</div>
+            
+            <div class="price-box p-monthly">
+                <span class="amount">89€</span><span class="currency">/lună</span>
+            </div>
+            <div class="price-box p-yearly">
+                <span class="amount">72€</span><span class="currency">/lună</span>
+            </div>
+
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> Credite AI nelimitate</li>
+                <li><i class="fas fa-check-circle"></i> Toate modelele incluse</li>
+                <li><i class="fas fa-check-circle"></i> Integrare API avansată</li>
+                <li><i class="fas fa-check-circle"></i> Suport prioritar 24/7</li>
+                <li><i class="fas fa-check-circle"></i> Dashboard personalizat</li>
+            </ul>
+            <a href="#" class="btn-pricing">Activează Growth</a>
+        </div>
+
+        <div class="price-card">
+            <div class="tier-title">Scale</div>
+            <div class="tier-desc">Infrastructură dedicată și modele antrenate pe datele tale.</div>
+            
+            <div class="price-box">
+                <span class="amount">Custom</span>
+            </div>
+
+            <ul class="features-list">
+                <li><i class="fas fa-check-circle"></i> Instanță GPU dedicată</li>
+                <li><i class="fas fa-check-circle"></i> Training Modele Custom</li>
+                <li><i class="fas fa-check-circle"></i> Securitate on-premise</li>
+                <li><i class="fas fa-check-circle"></i> Manager de cont dedicat</li>
+                <li><i class="fas fa-check-circle"></i> SLA garantat 99.9%</li>
+            </ul>
+            <a href="#" class="btn-pricing">Contact Vânzări</a>
+        </div>
+    </div>
+
+    <div class="trust-header">
+        <h3>Companii care au încredere în noi</h3>
+    </div>
+
+    <div class="trust-slider">
+        <div class="track">
+            <div class="trust-item">NEXUS DATA</div>
+            <div class="trust-item">FORTRESS SEC</div>
+            <div class="trust-item">VOLT LOGISTICS</div>
+            <div class="trust-item">ORBITAL CORP</div>
+            <div class="trust-item">APEX CAPITAL</div>
+            <div class="trust-item">NEXUS DATA</div>
+            <div class="trust-item">FORTRESS SEC</div>
+            <div class="trust-item">VOLT LOGISTICS</div>
+            <div class="trust-item">ORBITAL CORP</div>
+            <div class="trust-item">APEX CAPITAL</div>
+        </div>
+    </div>
+
+</body>
+</html>

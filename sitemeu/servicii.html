@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicii Detaliate | Mindcore AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5b7cff;
+            --secondary: #9b5cff;
+            --bg-dark: #050816;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-dim: rgba(255, 255, 255, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% -10%, rgba(91, 124, 255, 0.15) 0%, transparent 50%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        .navbar {
+            padding: 20px;
+            background: rgba(5, 8, 22, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 14px; opacity: 0.8; }
+        nav a:hover { color: var(--primary); opacity: 1; }
+
+        /* HERO SERVICES */
+        .services-hero {
+            padding: 100px 20px 60px;
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+        .services-hero h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 20px; }
+        .services-hero span { color: var(--primary); }
+
+        /* GRID SERVICII EXTINSE */
+        .section-container { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        
+        .detailed-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .service-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+        }
+
+        .service-row:hover { border-color: var(--primary); }
+
+        .service-row:nth-child(even) { direction: rtl; }
+        .service-row:nth-child(even) .service-text { direction: ltr; }
+
+        .service-text h2 { font-size: 32px; margin-bottom: 20px; color: var(--primary); }
+        .service-text ul { list-style: none; margin-top: 20px; }
+        .service-text ul li { margin-bottom: 10px; display: flex; align-items: center; color: var(--text-dim); }
+        .service-text ul li::before { content: "✦"; color: var(--secondary); margin-right: 10px; }
+
+        .service-visual {
+            background: linear-gradient(135deg, var(--bg-card), rgba(91, 124, 255, 0.1));
+            height: 300px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            border: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        /* PROCES */
+        .process-section { background: rgba(255,255,255,0.02); padding: 100px 20px; margin-top: 100px; }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+        .process-step { text-align: center; padding: 20px; }
+        .step-num { 
+            width: 50px; height: 50px; background: var(--primary); border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+            font-weight: 800; font-size: 20px; box-shadow: 0 0 20px var(--primary);
+        }
+
+        .cta-footer {
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .btn-main {
+            padding: 18px 45px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-dim); }
+
+        @media (max-width: 768px) {
+            .service-row { grid-template-columns: 1fr; padding: 30px; }
+            .service-row:nth-child(even) { direction: ltr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">MINDCORE AI</a>
+        <nav>
+            <a href="index.html">Acasă</a>
+            <a href="servicii.html" style="color: var(--primary);">Servicii</a>
+            <a href="despre-noi.html">Despre noi</a>
+        </nav>
+    </div>
+</header>
+
+<section class="services-hero">
+    <h1>Soluții de <span>Inteligență Aplicată</span></h1>
+    <p>Transformăm tehnologia abstractă în rezultate concrete pentru afacerea ta. Iată cum te putem ajuta:</p>
+</section>
+
+<main class="section-container">
+    <div class="detailed-grid">
+        
+        <div class="service-row">
+            <div class="service-text">
+                <h2>Automatizare Inteligentă</h2>
+                <p>Implementăm agenți autonomi care preiau fluxurile de lucru repetitive, permițând echipei tale să se concentreze pe creație.</p>
+                <ul>
+                    <li>Procesare automată a documentelor</li>
+                    <li>Chatboți de suport cu înțelegere contextuală</li>
+                    <li>Sincronizare inteligentă a bazelor de date</li>
+                </ul>
+            </div>
+            <div class="service-visual">⚙️</div>
+        </div>
+
+        <div class="service-row">
+            <div class="service-text">
+                <h2>Analiză și Predicție</h2>
+                <p>Folosim datele tale istorice pentru a vedea viitorul. Luăm decizii bazate pe cifre, nu pe presupuneri.</p>
+                <ul>
+                    <li>Forecast de vânzări pe 12 luni</li>
+                    <li>Analiza sentimentului clienților</li>
+                    <li>Identificarea riscului de pierdere a clienților (Churn)</li>
+                </ul>
+            </div>
+            <div class="service-visual">📈</div>
+        </div>
+
+        <div class="service-row">
+            <div class="service-text">
+                <h2>NLP & Custom LLM</h2>
+                <p>Antrenăm modele de limbaj pe datele specifice ale companiei tale pentru o expertiză internă fără egal.</p>
+                <ul>
+                    <li>Baze de cunoștințe interne interogabile</li>
+                    <li>Generare automată de conținut tehnic</li>
+                    <li>Traduceri și adaptări de context în timp real</li>
+                </ul>
+            </div>
+            <div class="service-visual">🧠</div>
+        </div>
+
+    </div>
+</main>
+
+<section class="process-section">
+    <h2 style="text-align: center;">Cum lucrăm împreună</h2>
+    <div class="process-grid">
+        <div class="process-step">
+            <div class="step-num">1</div>
+            <h4>Audit Gratuit</h4>
+            <p>Analizăm fluxurile curente și identificăm potențialul AI.</p>
+        </div>
+        <div class="process-step">
+            <div class="step-num">2</div>
+            <h4>Prototip</h4>
+            <p>Dezvoltăm un MVP (Minimum Viable Product) în 14 zile.</p>
+        </div>
+        <div class="process-step">
+            <div class="step-num">3</div>
+            <h4>Implementare</h4>
+            <p>Integram soluția finală în infrastructura ta.</p>
+        </div>
+        <div class="process-step">
+            <div class="step-num">4</div>
+            <h4>Optimizare</h4>
+            <p>Monitorizăm și calibrăm modelele pentru performanță maximă.</p>
+        </div>
+    </div>
+</section>
+
+<div class="cta-footer">
+    <h2>Ești gata să începi revoluția?</h2>
+    <p style="margin-bottom: 30px; color: var(--text-dim);">Programează o sesiune de consultanță gratuită de 30 de minute.</p>
+    <a href="#" class="btn-main">Rezervă Consultanța</a>
+</div>
+
+<footer>
+    © 2026 Mindcore AI · Performanță prin Inteligență.
+</footer>
+</body>
+</html>
